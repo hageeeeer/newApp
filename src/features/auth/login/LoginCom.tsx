@@ -22,10 +22,10 @@ export default function LoginCom({ mode, onForgotPassword, onBackToLogin }: Logi
   const navigate = useNavigate()
 
   const context = useContext(authContext)
-  if(!context)
-    throw new Error('children not provided') 
+  if (!context)
+    throw new Error('children not provided')
 
-  const {setToken,setUser} = context
+  const { setToken, setUser } = context
 
   const { handleSubmit, register, formState } = useForm<LoginSchemaType>({
     resolver: zodResolver(loginSchema),
@@ -38,8 +38,8 @@ export default function LoginCom({ mode, onForgotPassword, onBackToLogin }: Logi
       const result = await signIn(values)
       if (typeof result?.message === 'string' && result.message.trim()) {
         toast.success(result.message)
-        localStorage.setItem('userToken',result.data.token)
-        localStorage.setItem('userData',JSON.stringify(result.data.user))
+        localStorage.setItem('userToken', result.data.token)
+        localStorage.setItem('userData', JSON.stringify(result.data.user))
         setToken(result.data.token);
         setUser(result.data.user);
         navigate('/feed')
